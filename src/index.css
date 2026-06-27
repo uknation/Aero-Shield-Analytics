@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;600;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-navy-900 text-white font-inter min-h-screen overflow-x-hidden;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(29, 78, 216, 0.06) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+/* Custom Non-Utility Styles */
+
+/* SVG Map district overlays */
+.map-district {
+  @apply fill-navy-800 stroke-cyan/20 cursor-pointer transition-all duration-300;
+  fill: rgba(13, 27, 61, 0.85);
+}
+
+.map-district:hover {
+  fill: rgba(29, 78, 216, 0.4);
+  @apply stroke-cyan filter drop-shadow-[0_0_8px_rgba(0,240,255,0.4)];
+}
+
+.map-district.active {
+  fill: rgba(0, 240, 255, 0.2);
+  @apply stroke-cyan stroke-[2.5px];
+}
+
+.map-district.pain-zone {
+  fill: rgba(255, 59, 48, 0.15);
+  stroke: rgba(255, 59, 48, 0.4);
+}
+
+.map-district.pain-zone:hover {
+  fill: rgba(255, 59, 48, 0.3);
+  stroke: #FF3B30;
+}
+
+.map-district.pain-zone.active {
+  fill: rgba(255, 59, 48, 0.25);
+  stroke: #FF3B30;
+  stroke-width: 2.5px;
+}
+
+.corridor-line {
+  stroke: #FFD200;
+  stroke-width: 3.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 6 4;
+  animation: corridorPulse 2s linear infinite;
+}
+
+@keyframes corridorPulse {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* City SVG nodes */
+.city-node {
+  @apply fill-white stroke-cyan stroke-[2px] cursor-pointer transition-all duration-200;
+}
+
+.city-node:hover {
+  r: 8px;
+}
+
+.city-node.pain {
+  fill: #FF3B30;
+  stroke: #FFFFFF;
+}
+
+/* Custom styled range sliders */
+.calc-slider {
+  @apply w-full h-[6px] rounded-[3px] bg-white/10 outline-none transition-colors duration-300 appearance-none;
+}
+
+.calc-slider::-webkit-slider-thumb {
+  @apply w-4 h-4 rounded-full bg-cyan cursor-pointer shadow-[0_0_8px_rgba(0,240,255,0.6)] transition-transform duration-100 appearance-none hover:scale-125;
+}
+
+/* Tooltip style */
+.map-tooltip {
+  @apply absolute p-2 bg-navy-950/95 border border-cyan rounded-md text-white text-xs pointer-events-none transition-opacity duration-200 z-[1000] shadow-[0_4px_12px_rgba(0,0,0,0.5)] min-w-[120px];
+}
+
+/* Glassmorphism panel styling */
+.glass-panel {
+  @apply bg-navy-800/40 backdrop-blur-md border border-cyan/15 rounded-xl p-6 shadow-2xl transition-all duration-300 hover:border-cyan/30;
+}
+
+/* Pulse animation helper */
+.pulse-light {
+  @apply w-2 h-2 bg-neonRed rounded-full inline-block;
+  animation: pulseLight 1.5s infinite;
+}
+
+@keyframes pulseLight {
+  0% { transform: scale(0.9); opacity: 0.6; box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.7); }
+  70% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 0 6px rgba(255, 59, 48, 0); }
+  100% { transform: scale(0.9); opacity: 0.6; box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
+}
+
+.pulse-light-green {
+  @apply w-2 h-2 bg-mint rounded-full inline-block;
+  animation: pulseLightGreen 1.5s infinite;
+}
+
+@keyframes pulseLightGreen {
+  0% { transform: scale(0.9); opacity: 0.6; box-shadow: 0 0 0 0 rgba(0, 255, 135, 0.7); }
+  70% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 0 6px rgba(0, 255, 135, 0); }
+  100% { transform: scale(0.9); opacity: 0.6; box-shadow: 0 0 0 0 rgba(0, 255, 135, 0); }
+}
+
+/* Switch slider */
+.switch-slider {
+  @apply absolute cursor-pointer top-0 left-0 right-0 bottom-0 bg-white/20 transition-colors duration-300 rounded-full;
+}
+
+.switch-slider:before {
+  @apply absolute content-[""] h-4 w-4 left-[3px] bottom-[3px] bg-white transition-transform duration-300 rounded-full;
+}
+
+input:checked + .switch-slider {
+  @apply bg-mint;
+}
+
+input:checked + .switch-slider:before {
+  transform: translateX(22px);
+}

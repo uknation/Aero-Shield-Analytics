@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  aeroshield-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: aeroshield-analytics:latest
+    container_name: aeroshield_analytics_portal
+    ports:
+      - "8000:8000"
+    restart: always
+    environment:
+      - PYTHONUNBUFFERED=1
